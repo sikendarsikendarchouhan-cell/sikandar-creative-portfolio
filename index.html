@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sikandar Chouhan | Creative Designer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#0b0b0b;color:#f5f5f5;
+ font-family:'DM Sans',sans-serif;
+}
+.container{width:90%;max-width:1200px;margin:auto}
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:25px 0;border-bottom:1px solid #222;
+}
+.logo{font-family:'Space Grotesk';font-size:20px;font-weight:700}
+.logo span{color:#ff5b26}
+nav a{color:#aaa;text-decoration:none;margin-left:25px;font-size:14px}
+nav a:hover{color:#ff5b26}
+.hero{
+ min-height:80vh;display:flex;flex-direction:column;
+ justify-content:center;padding:90px 0;
+}
+.tag{color:#ff5b26;font-size:13px;letter-spacing:3px;margin-bottom:25px}
+.hero h1{
+ font-family:'Space Grotesk';font-size:clamp(55px,10vw,120px);
+ line-height:.95;letter-spacing:-5px;
+}
+.hero h1 span{color:#ff5b26}
+.hero p{color:#aaa;max-width:600px;margin-top:30px;line-height:1.8}
+.buttons{display:flex;gap:15px;margin-top:35px;flex-wrap:wrap}
+.btn{
+ padding:14px 24px;text-decoration:none;border:1px solid #ff5b26;
+ color:#fff;border-radius:30px;transition:.3s;
+}
+.btn.primary{background:#ff5b26;color:#111}
+.btn:hover{background:#fff;color:#111;border-color:#fff}
+.section{padding:90px 0}
+.heading{
+ font-family:'Space Grotesk';font-size:42px;margin-bottom:15px
+}
+.sub{color:#888;margin-bottom:35px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:35px}
+.filter{
+ background:#171717;color:#aaa;border:1px solid #292929;
+ padding:10px 18px;border-radius:25px;cursor:pointer;
+}
+.filter.active,.filter:hover{
+ background:#ff5b26;color:#111;border-color:#ff5b26
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:25px;
+}
+.project{overflow:hidden;border-radius:12px;background:#151515}
+.project img{
+ width:100%;aspect-ratio:4/3;object-fit:contain;display:block;transition:transform .5s;
+
+}
+.project:hover img{transform:scale(1.04)}
+.project-info{padding:20px}
+.project-info h3{font-size:20px;margin-bottom:8px}
+.project-info p{font-size:13px;color:#888}
+.project.hide{display:none}
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:50px;
+}
+.about-text{color:#aaa;line-height:1.9}
+.skills{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.skills span{
+ border:1px solid #333;padding:12px 18px;border-radius:30px;color:#ccc
+}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{
+ border:1px solid #262626;padding:30px;border-radius:12px;
+ background:#121212;
+}
+.service h3{margin:15px 0;font-size:21px}
+.service p{color:#888;line-height:1.7;font-size:14px}
+.number{color:#ff5b26;font-size:13px}
+.contact{
+ background:#151515;border-radius:15px;padding:60px 35px;text-align:center
+}
+.contact h2{font-size:clamp(35px,6vw,65px);font-family:'Space Grotesk'}
+.contact p{color:#aaa;margin:20px 0}
+footer{
+ padding:30px 0;border-top:1px solid #222;
+ color:#777;font-size:13px;display:flex;
+ justify-content:space-between;gap:20px;flex-wrap:wrap
+}
+@media(max-width:800px){
+ .grid,.about-grid,.services{grid-template-columns:1fr}
+ nav a{margin-left:12px;font-size:12px}
+ .hero h1{letter-spacing:-3px}
+ .section{padding:60px 0}
+ .heading{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+ <div class="logo">SC<span>.</span> CREATIVE</div>
+ <div>
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="tag">GRAPHIC DESIGNER · VIDEO EDITOR</div>
+ <h1>DESIGN<br>THAT <span>MATTERS.</span></h1>
+ <p>
+  I create impactful visual experiences through graphic design,
+  branding, motion graphics and video editing.
+  Turning ideas into powerful visuals.
+ </p>
+ <div class="buttons">
+  <a class="btn primary" href="#work">Explore My Work ↗</a>
+  <a class="btn" href="#contact">Let's Connect</a>
+ </div>
+</section>
+
+<section class="section" id="work">
+ <h2 class="heading">Selected Work.</h2>
+ <p class="sub">A collection of creative projects and visual experiments.</p>
+
+ <div class="filters">
+  <button class="filter active" data-filter="all">All Work</button>
+  <button class="filter" data-filter="typography">Typography</button>
+  <button class="filter" data-filter="social">Social Media</button>
+  <button class="filter" data-filter="poster">Poster</button>
+  <button class="filter" data-filter="branding">Branding</button>
+  <button class="filter" data-filter="product">Product</button>
+  <button class="filter" data-filter="motion">Motion Graphics</button>
+  <button class="filter" data-filter="video">Video Editing</button>
+ </div>
+
+ <div class="grid">
+  
+
+<div class="project" data-category="social">
+  <img src="./social media posts/social.png" alt="Social Media Post 1">
+  <div class="project-info">
+    <h3>Social Media Design 01</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="social">
+  <img src="./social media posts/social2.png" alt="Social Media Post 2">
+  <div class="project-info">
+    <h3>Social Media Design 02</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="social">
+  <img src="./social media posts/social3.jpeg" alt="Social Media Post 3">
+  <div class="project-info">
+    <h3>Social Media Design 03</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="social">
+  <img src="./social media posts/social4.jpeg" alt="Social Media Post 4">
+  <div class="project-info">
+    <h3>Social Media Design 04</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="social">
+  <img src="./social media posts/social5.png" alt="Social Media Post 5">
+  <div class="project-info">
+    <h3>Social Media Design 05</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+
+<!-- TYPOGRAPHY PROJECTS -->
+
+<div class="project" data-category="typography">
+  <img src="./typography/typo1.png" alt="Typography Design 01">
+  <div class="project-info">
+    <h3>Typography Design 01</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="typography">
+  <img src="./typography/typo2.png" alt="Typography Design 02">
+  <div class="project-info">
+    <h3>Typography Design 02</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="typography">
+  <img src="./typography/typo3.png" alt="Typography Design 03">
+  <div class="project-info">
+    <h3>Typography Design 03</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="typography">
+  <img src="./typography/typo4.png" alt="Typography Design 04">
+  <div class="project-info">
+    <h3>Typography Design 04</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="typography">
+  <img src="./typography/typo5.png" alt="Typography Design 05">
+  <div class="project-info">
+    <h3>Typography Design 05</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+<div class="project" data-category="poster">
+  <img src="./poster design/poster1.png" alt="Poster Design 01">
+  <div class="project-info">
+    <h3>Poster Design 01</h3>
+    <p>Poster Design · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="poster">
+  <img src="./poster design/poster2.png" alt="Poster Design 02">
+  <div class="project-info">
+    <h3>Poster Design 02</h3>
+    <p>Poster Design · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="poster">
+  <img src="./poster design/poster3.png" alt="Poster Design 03">
+  <div class="project-info">
+    <h3>Poster Design 03</h3>
+    <p>Poster Design · Creative Design</p>
+  </div>
+</div>
+
+  <div class="project" data-category="branding">
+<img src="./branding/brand.png" alt="Brand Identity">
+  <div class="project-info">
+    <h3>Brand Identity</h3>
+    <p>Branding · Logo Design</p>
+  </div>
+</div>
+ <div class="project" data-category="product">
+  <img src="./product%20design/product1.jpeg" alt="Product Design 01">
+  <div class="project-info">
+    <h3>Product Design 01</h3>
+    <p>Product Design · Advertising</p>
+  </div>
+</div>
+
+<div class="project" data-category="product">
+  <img src="./product%20design/product2.png" alt="Product Design 02">
+  <div class="project-info">
+    <h3>Product Design 02</h3>
+    <p>Product Design · Advertising</p>
+  </div>
+</div>
+
+<div class="project" data-category="product">
+  <img src="./product%20design/product3.png" alt="Product Design 03">
+  <div class="project-info">
+    <h3>Product Design 03</h3>
+    <p>Product Design · Advertising</p>
+  </div>
+</div>
+
+
+<!-- MOTION GRAPHICS 01 -->
+<div class="project" data-category="motion">
+  <video controls playsinline preload="auto"
+    style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
+    <source src="./motion-graphics/motion1_web.mp4?v=4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Motion Graphics 01</h3>
+    <p>Motion Graphics · Animation</p>
+  </div>
+</div>
+
+<!-- MOTION GRAPHICS 02 -->
+<div class="project" data-category="motion">
+  <video controls playsinline preload="auto"
+    style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
+    <source src="./motion-graphics/motion2_web.mp4?v=4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Motion Graphics 02</h3>
+    <p>Motion Graphics · Animation</p>
+  </div>
+</div>
+
+
+ 
+<!-- VIDEO EDITING 01 -->
+<div class="project" data-category="video">
+  <video controls playsinline preload="metadata"
+    style="width:100%; height:auto; display:block;">
+ <source src="./video-editing-fixed/edit1_web.mp4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Video Editing 01</h3>
+    <p>Video Editing · Cinematic Edit</p>
+  </div>
+</div>
+
+<!-- VIDEO EDITING 02 -->
+<div class="project" data-category="video">
+ <video controls playsinline preload="auto"
+    style="width:100%; height:auto; display:block;">
+<source src="./video-editing-fixed/edit2_web.mp4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Video Editing 02</h3>
+    <p>Video Editing · Creative Edit</p>
+  </div>
+</div>
+
+<!-- VIDEO EDITING 03 -->
+<div class="project" data-category="video">
+  <video controls playsinline preload="metadata"
+    style="width:100%; height:auto; display:block;">
+ <source src="./video-editing-fixed/edit3_chrome.mp4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Video Editing 03</h3>
+    <p>Video Editing · Professional Edit</p>
+  </div>
+</div>
+
+
+  <div class="project" data-category="social">
+   <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=80" alt="Creative campaign">
+   <div class="project-info"><h3>Creative Campaign</h3><p>Social Media · Campaign</p></div>
+  </div>
+
+ </div>
+</section>
+
+<section class="section" id="about">
+ <h2 class="heading">About Me.</h2>
+ <p class="sub">A creative mind with a passion for visual storytelling.</p>
+
+ <div class="about-grid">
+  <div>
+   <h2 style="font-size:32px;font-family:'Space Grotesk'">
+    Creativity is more than design.
+   </h2>
+  </div>
+  <div class="about-text">
+   <p>
+    I'm a graphic designer and video editor passionate about creating
+    bold, modern and meaningful visual experiences.
+    I work across digital design, branding, posters, social media
+    creatives and video editing.
+   </p>
+   <p style="margin-top:20px">
+    My goal is to transform simple ideas into memorable creative work
+    through thoughtful design and storytelling.
+   </p>
+   <div class="skills">
+    <span>Photoshop</span>
+    <span>After Effects</span>
+    <span>DaVinci Resolve</span>
+    <span>Graphic Design</span>
+    <span>Video Editing</span>
+    <span>Motion Design</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="services">
+ <h2 class="heading">What I Do.</h2>
+ <p class="sub">Creative services for brands, businesses and creators.</p>
+
+ <div class="services">
+  <div class="service">
+   <div class="number">01</div>
+   <h3>Graphic Design</h3>
+   <p>Posters, typography, digital creatives and visual communication.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">02</div>
+   <h3>Brand Identity</h3>
+   <p>Logos, brand identity, creative direction and branding assets.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">03</div>
+   <h3>Video Editing</h3>
+   <p>Creative reels, cinematic edits, promotional and social videos.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">04</div>
+   <h3>Social Media</h3>
+   <p>Social media posts, campaigns and creative content.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">05</div>
+   <h3>Motion Graphics</h3>
+   <p>Animations, motion design and engaging visual storytelling.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">06</div>
+   <h3>Product Design</h3>
+   <p>Product advertising, promotional visuals and creative presentation.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="contact">
+  <div class="tag">LET'S CREATE SOMETHING</div>
+  <h2>Have a project<br>in mind?</h2>
+  <p>Let's work together and bring your ideas to life.</p>
+  <div class="buttons" style="justify-content:center">
+   <a class="btn primary" href="mailto:yourmail@example.com">Email Me ↗</a>
+   <a class="btn" href="https://wa.me/91XXXXXXXXXX">WhatsApp ↗</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div>© 2026 SC Creative. All rights reserved.</div>
+ <div>Designed with creativity.</div>
+</footer>
+
+</div>
+
+<script>
+const buttons=document.querySelectorAll('.filter');
+const projects=document.querySelectorAll('.project');
+
+buttons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  buttons.forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  const filter=button.dataset.filter;
+
+  projects.forEach(project=>{
+   if(filter==='all'||project.dataset.category===filter){
+    project.classList.remove('hide');
+   }else{
+    project.classList.add('hide');
+   }
+  });
+ });
+});
+</script>
+
+</body>
+</html>
