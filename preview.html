@@ -255,6 +255,25 @@ footer{border-color:var(--line)}
 }
 @media(prefers-reduced-motion:reduce){.about-orbit{animation:none}}
 
+
+/* Services — premium interactive service tiles */
+.services-topline{display:flex;justify-content:space-between;gap:12px;padding-bottom:18px;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1);color:#8d8582;font:600 9px 'DM Sans',sans-serif;letter-spacing:2px}
+.services-dot{color:#ff7447}
+.services-section .services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:42px}
+.services-section .service{min-height:245px;padding:24px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));transition:transform .35s,border-color .35s,box-shadow .35s}
+.service-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
+.services-section .number{font:600 9px 'DM Sans',sans-serif;letter-spacing:1.6px;color:#ff946d}
+.service-symbol{width:50px;height:50px;display:grid;place-items:center;border-radius:14px;border:1px solid rgba(255,125,82,.24);background:radial-gradient(circle at 30% 20%,rgba(255,132,91,.24),rgba(255,255,255,.02));color:#ff9b75;font-size:25px;box-shadow:inset 0 1px rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.2);transition:transform .4s}
+.services-section .service h3{font:600 21px 'Space Grotesk',sans-serif;letter-spacing:-.5px;margin:0 0 10px}
+.services-section .service p{font-size:12px;line-height:1.75;color:#aaa;max-width:290px}
+.service-foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;color:#777;font:600 8px 'DM Sans',sans-serif;letter-spacing:1.5px}
+.service-foot b{font-size:17px;color:#ff926b;font-weight:400;transition:transform .3s}
+.services-section .service:hover{transform:translateY(-7px);border-color:rgba(255,116,71,.5);box-shadow:0 22px 55px rgba(0,0,0,.3),0 0 25px rgba(255,100,46,.07)}
+.services-section .service:hover .service-symbol{transform:translateY(-4px) rotate(-8deg) scale(1.06)}
+.services-section .service:hover .service-foot b{transform:translate(3px,-3px)}
+@media(max-width:800px){.services-section .services{grid-template-columns:1fr 1fr;gap:12px}.services-section .service{min-height:230px;padding:17px}.services-section .service h3{font-size:18px}.service-symbol{width:42px;height:42px}}
+@media(max-width:480px){.services-section .services{grid-template-columns:1fr}.services-section .service{min-height:205px}}
+
 </style>
 </head>
 
@@ -551,46 +570,18 @@ footer{border-color:var(--line)}
  </div>
 </section>
 
-<section class="section" id="services">
- <h2 class="heading">What I Do.</h2>
+<section class="section services-section" id="services">
+ <div class="services-topline"><span>WHAT I BRING TO THE TABLE</span><span>SC. / 02</span></div>
+ <h2 class="heading">Selected Services<span class="services-dot">.</span></h2>
  <p class="sub">Creative services for brands, businesses and creators.</p>
 
  <div class="services">
-  <div class="service">
-   <div class="number">01</div>
-   <h3>Graphic Design</h3>
-   <p>Posters, typography, digital creatives and visual communication.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">02</div>
-   <h3>Brand Identity</h3>
-   <p>Logos, brand identity, creative direction and branding assets.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">03</div>
-   <h3>Video Editing</h3>
-   <p>Creative reels, cinematic edits, promotional and social videos.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">04</div>
-   <h3>Social Media</h3>
-   <p>Social media posts, campaigns and creative content.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">05</div>
-   <h3>Motion Graphics</h3>
-   <p>Animations, motion design and engaging visual storytelling.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">06</div>
-   <h3>Product Design</h3>
-   <p>Product advertising, promotional visuals and creative presentation.</p>
-  </div>
+  <div class="service"><div class="service-head"><div class="number">01 / DESIGN</div><div class="service-symbol symbol-design">✳</div></div><h3>Graphic Design</h3><p>Posters, typography, digital creatives and visual communication.</p><div class="service-foot"><span>VISUAL COMMUNICATION</span><b>↗</b></div></div>
+  <div class="service"><div class="service-head"><div class="number">02 / IDENTITY</div><div class="service-symbol symbol-brand">◈</div></div><h3>Brand Identity</h3><p>Logos, brand identity, creative direction and branding assets.</p><div class="service-foot"><span>BRAND SYSTEMS</span><b>↗</b></div></div>
+  <div class="service"><div class="service-head"><div class="number">03 / EDIT</div><div class="service-symbol symbol-video">▶</div></div><h3>Video Editing</h3><p>Creative reels, cinematic edits, promotional and social videos.</p><div class="service-foot"><span>STORY IN MOTION</span><b>↗</b></div></div>
+  <div class="service"><div class="service-head"><div class="number">04 / SOCIAL</div><div class="service-symbol symbol-social">▧</div></div><h3>Social Media</h3><p>Social media posts, campaigns and creative content.</p><div class="service-foot"><span>DIGITAL CAMPAIGNS</span><b>↗</b></div></div>
+  <div class="service"><div class="service-head"><div class="number">05 / MOTION</div><div class="service-symbol symbol-motion">◎</div></div><h3>Motion Graphics</h3><p>Animations, motion design and engaging visual storytelling.</p><div class="service-foot"><span>DESIGN IN MOVEMENT</span><b>↗</b></div></div>
+  <div class="service"><div class="service-head"><div class="number">06 / PRODUCT</div><div class="service-symbol symbol-product">⬡</div></div><h3>Product Design</h3><p>Product advertising, promotional visuals and creative presentation.</p><div class="service-foot"><span>PRODUCT STORYTELLING</span><b>↗</b></div></div>
  </div>
 </section>
 
