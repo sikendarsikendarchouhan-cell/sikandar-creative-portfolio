@@ -366,6 +366,20 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
  .footer-bottom{flex-direction:column}
 }
 
+/* Desktop hero balance: keep typography and sculpture in separate visual lanes. */
+@media(min-width:801px){
+ .container{width:92%;max-width:1440px}
+ .hero{display:flex;align-items:flex-start;justify-content:center}
+ .hero>.tag,.hero>h1,.hero>p,.hero>.buttons{position:relative;z-index:2;max-width:58%}
+ .hero>.tag{width:max-content;max-width:58%;flex:0 0 auto;white-space:nowrap;padding:9px 14px;margin-bottom:24px;letter-spacing:1.5px}
+ .hero h1{font-size:clamp(54px,5.7vw,88px);line-height:1.02;max-width:720px;letter-spacing:-.065em}
+ .hero p{max-width:470px;font-size:15px;line-height:1.75;margin-top:24px}
+ .hero-visual{width:min(38vw,500px);right:1%;top:50%}
+ .hero:before{width:min(40vw,500px);right:1%;top:13%}
+ .hero:after{right:8%;top:29%;font-size:clamp(100px,14vw,190px)}
+}
+.signature-marquee{transform:none!important;scale:1!important}
+
 </style>
 </head>
 
