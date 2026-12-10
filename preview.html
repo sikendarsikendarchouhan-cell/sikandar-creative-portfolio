@@ -123,7 +123,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .container{max-width:1320px}
 nav{position:sticky;top:0;z-index:50;width:100vw;margin-left:calc(50% - 50vw);padding:18px max(5vw,calc((100vw - 1320px)/2));background:rgba(8,8,10,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .logo{font-size:22px;letter-spacing:-1px}
-nav a{transition:color .25s ease}
+nav a{transition:color .25s ease;margin-left:0}
+.site-nav .nav-links{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);padding-right:8px}
+.site-nav .nav-links a{display:inline-flex;align-items:center;min-height:42px;padding:0 2px;color:#c7c2c0;font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.site-nav .nav-links a:last-child{padding:0 14px;border:1px solid rgba(255,100,46,.42);border-radius:999px;color:#ff9a73;background:rgba(255,100,46,.07)}
+.site-nav .nav-links a:hover{color:#fff}
+@media(max-width:800px){
+ .site-nav .nav-links{gap:0;padding:14px}
+ .site-nav .nav-links a{display:flex;min-height:44px;padding:12px 10px}
+ .site-nav .nav-links a:last-child{border:0;border-radius:0;background:transparent;color:#c7c2c0;padding:12px 10px}
+}
 .hero{min-height:88vh;position:relative;isolation:isolate;padding:110px 0 120px}
 .hero:before{content:"";position:absolute;z-index:-1;width:min(47vw,570px);aspect-ratio:1;right:2%;top:12%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffbd91 0,#ff642e 12%,#a52b1c 32%,#30151b 56%,#0b0b0e 72%);filter:drop-shadow(0 0 85px rgba(255,91,38,.23));opacity:.83;animation:orbFloat 9s ease-in-out infinite;transform-style:preserve-3d}
 .hero:after{content:"SC.";position:absolute;z-index:-1;right:10%;top:28%;font:700 clamp(90px,17vw,220px)/1 'Space Grotesk';letter-spacing:-.1em;color:rgba(255,255,255,.12);text-shadow:0 25px 80px rgba(0,0,0,.8);transform:rotate(-10deg);pointer-events:none}
