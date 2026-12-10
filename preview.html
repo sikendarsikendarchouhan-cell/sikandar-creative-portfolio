@@ -289,6 +289,12 @@ footer{border-color:var(--line)}
 @media(max-width:480px){.services-section .services{grid-template-columns:1fr}.services-section .service{min-height:205px}}
 
 
+/* Faster off-screen rendering without changing the visual design */
+@supports(content-visibility:auto){
+ .about-section,.services-section,.contact-section{content-visibility:auto;contain-intrinsic-size:auto 850px}
+}
+img[loading="lazy"]{content-visibility:auto}
+.project img{height:auto}
 /* Smooth, lightweight media and interaction polish */
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 .project{backface-visibility:hidden;transform:translateZ(0)}
@@ -726,30 +732,56 @@ document.querySelectorAll('.project').forEach(card=>{
  card.addEventListener('pointerleave',()=>{card.style.transform=''});
 });
 
-/* Load video metadata only shortly before each video enters view.
-   This keeps the initial page lighter while making nearby videos ready sooner. */
+/* Load lightweight metadata near the viewport; start buffering the selected
+   clip as soon as the visitor shows intent (hover, focus or touch). */
 const portfolioVideos=document.querySelectorAll('.portfolio-video');
-const loadVideoMetadata=video=>{
+const loadedVideoSources=new WeakSet();
+const prepareVideo=video=>{
  const source=video.querySelector('source[data-src]');
- if(!source||source.src)return;
- source.src=source.dataset.src;
- source.removeAttribute('data-src');
- video.preload='metadata';
+ if(source&&!loadedVideoSources.has(video)){
+  source.src=source.dataset.src;
+  source.removeAttribute('data-src');
+  loadedVideoSources.add(video);
+ }
+ video.preload='auto';
  video.load();
 };
 if('IntersectionObserver' in window){
  const videoObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.isIntersecting){
-    loadVideoMetadata(entry.target);
-    videoObserver.unobserve(entry.target);
+    const video=entry.target;
+    const source=video.querySelector('source[data-src]');
+    if(source&&!loadedVideoSources.has(video)){
+     source.src=source.dataset.src;
+     source.removeAttribute('data-src');
+     loadedVideoSources.add(video);
+     video.preload='metadata';
+     video.load();
+    }
+    videoObserver.unobserve(video);
    }
   });
- },{rootMargin:'700px 0px'});
+ },{rootMargin:'450px 0px'});
  portfolioVideos.forEach(video=>videoObserver.observe(video));
 }else{
- portfolioVideos.forEach(loadVideoMetadata);
+ portfolioVideos.forEach(video=>{
+  const source=video.querySelector('source[data-src]');
+  if(source){source.src=source.dataset.src;source.removeAttribute('data-src')}
+ });
 }
+portfolioVideos.forEach(video=>{
+ let prepared=false;
+ const warmUp=()=>{
+  if(prepared)return;
+  prepared=true;
+  prepareVideo(video);
+ };
+ video.addEventListener('pointerenter',warmUp,{once:true});
+ video.addEventListener('focus',warmUp,{once:true});
+ video.addEventListener('touchstart',warmUp,{once:true,passive:true});
+ video.addEventListener('play',warmUp,{once:true});
+});
 
 /* Keep pointer tilt smooth by updating at most once per animation frame. */
 document.querySelectorAll('.project').forEach(card=>{
