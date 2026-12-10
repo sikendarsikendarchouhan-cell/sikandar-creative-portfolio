@@ -161,12 +161,39 @@ footer{border-color:var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
+
+/* Additional art-directed hero and interface polish */
+.scroll-progress{position:fixed;z-index:10000;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,#ffb08a,#ff642e);box-shadow:0 0 14px rgba(255,100,46,.65)}
+.hero{overflow:hidden}
+.hero-visual{position:absolute;right:2%;top:50%;width:min(42vw,520px);aspect-ratio:1;transform:translateY(-50%);z-index:-1;perspective:900px;pointer-events:none}
+.hero-visual:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,100,46,.16),rgba(255,100,46,.035) 45%,transparent 70%);filter:blur(15px)}
+.hero-core{position:absolute;inset:24%;display:grid;place-items:center;border-radius:36%;background:radial-gradient(circle at 30% 25%,#ffd1b6 0,#ff8757 9%,#e34b25 28%,#79251f 52%,#171116 76%);box-shadow:inset -22px -25px 45px rgba(0,0,0,.62),inset 10px 10px 22px rgba(255,255,255,.24),0 35px 85px rgba(255,82,38,.24);transform:rotateX(13deg) rotateY(-18deg);animation:coreFloat 7s ease-in-out infinite}
+.hero-core span{font:700 clamp(34px,6vw,76px)/1 'Space Grotesk';letter-spacing:-.1em;color:rgba(255,255,255,.82);text-shadow:0 8px 22px rgba(0,0,0,.45)}
+.hero-core i{position:absolute;right:18%;top:17%;font-style:normal;color:#ffe0d1;font-size:clamp(14px,2vw,24px);text-shadow:0 0 20px #ffb08a}
+.hero-ring{position:absolute;inset:15%;border:1px solid rgba(255,180,145,.38);border-radius:42%;transform:rotate(-28deg) rotateX(62deg);box-shadow:0 0 28px rgba(255,100,46,.08);animation:ringSpin 18s linear infinite}
+.ring-two{inset:5%;border-color:rgba(255,255,255,.18);transform:rotate(42deg) rotateY(62deg);animation-duration:24s;animation-direction:reverse}
+.float-chip{position:absolute;padding:11px 14px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(15,15,18,.72);backdrop-filter:blur(12px);color:#d7d3d1;font:600 9px 'DM Sans',sans-serif;letter-spacing:1.6px;box-shadow:0 15px 40px rgba(0,0,0,.3);animation:chipFloat 6s ease-in-out infinite}
+.float-chip b{color:#ff8757;margin-left:12px}
+.chip-top{top:17%;right:0}.chip-bottom{bottom:17%;left:0;animation-delay:-3s}
+@keyframes coreFloat{0%,100%{transform:translateY(0) rotateX(13deg) rotateY(-18deg)}50%{transform:translateY(-13px) rotateX(20deg) rotateY(-8deg)}}
+@keyframes ringSpin{to{rotate:360deg}}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:800px){
+ .hero-visual{width:74vw;right:-19%;top:47%;opacity:.56}
+ .hero-core{inset:27%}
+ .float-chip{font-size:8px;padding:8px 10px}
+ .chip-top{right:16%}.chip-bottom{left:8%}
+ .hero h1,.hero p,.hero .tag,.hero .buttons{position:relative;z-index:1}
+}
+@media(prefers-reduced-motion:reduce){.hero-core,.hero-ring,.float-chip{animation:none}}
+
 </style>
 </head>
 
 <body>
 <div style="position:fixed;z-index:9999;top:10px;right:12px;padding:8px 13px;border:1px solid rgba(255,100,46,.55);border-radius:30px;background:rgba(8,8,10,.82);backdrop-filter:blur(12px);color:#ff9b73;font:600 10px 'DM Sans',sans-serif;letter-spacing:1.5px">3D REDESIGN PREVIEW</div>
 
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="container">
 
 <nav>
@@ -180,6 +207,12 @@ footer{border-color:var(--line)}
 </nav>
 
 <section class="hero">
+ <div class="hero-visual" aria-hidden="true">
+  <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>
+  <div class="hero-core"><span>SC</span><i>✳</i></div>
+  <div class="float-chip chip-top">VISUAL DESIGN <b>01</b></div>
+  <div class="float-chip chip-bottom">MOTION / 3D <b>02</b></div>
+ </div>
  <div class="tag">GRAPHIC DESIGNER · VIDEO EDITOR</div>
  <h1>DESIGN<br>THAT <span>MATTERS.</span></h1>
  <p>
@@ -412,10 +445,7 @@ footer{border-color:var(--line)}
 </div>
 
 
-  <div class="project" data-category="social">
-   <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=80" alt="Creative campaign">
-   <div class="project-info"><h3>Creative Campaign</h3><p>Social Media · Campaign</p></div>
-  </div>
+
 
  </div>
 </section>
@@ -535,6 +565,11 @@ buttons.forEach(button=>{
   });
  });
 });
+
+
+const progressBar=document.querySelector('.scroll-progress');
+const updateProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=(max>0?(window.scrollY/max)*100:0)+'%'};
+window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
 
 /* Premium scroll reveal and subtle 3D card movement */
 const revealTargets=document.querySelectorAll('.hero .tag,.hero h1,.hero p,.hero .buttons,.section .heading,.section .sub,.project,.about-grid,.service,.contact');
