@@ -197,6 +197,32 @@ footer{border-color:var(--line)}
 @media(max-width:800px){.signature-marquee{padding:13px 0}.marquee-track{gap:20px}.marquee-track span{font-size:9px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
+
+/* Selected work gallery — premium editorial treatment */
+#work .filters{position:sticky;top:72px;z-index:20;padding:12px 0;background:linear-gradient(180deg,rgba(8,8,10,.96),rgba(8,8,10,.82));backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+#work .filter{font:600 11px 'DM Sans',sans-serif;letter-spacing:.6px;color:#aaa;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);padding:10px 15px}
+#work .filter.active,#work .filter:hover{color:#fff;background:rgba(255,100,46,.16);border-color:rgba(255,100,46,.55);box-shadow:0 5px 22px rgba(255,100,46,.09)}
+#work .grid{counter-reset:project;gap:24px}
+#work .project{counter-increment:project;isolation:isolate;overflow:hidden}
+#work .project:before{content:"SC / " counter(project,decimal-leading-zero);position:absolute;z-index:3;left:14px;top:14px;padding:7px 10px;border:1px solid rgba(255,255,255,.2);border-radius:30px;background:rgba(7,7,9,.62);backdrop-filter:blur(10px);font:600 9px 'DM Sans',sans-serif;letter-spacing:1.5px;color:#f1e7e2;pointer-events:none}
+#work .project:after{content:"↗";position:absolute;z-index:3;right:14px;top:14px;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(7,7,9,.62);backdrop-filter:blur(10px);color:#ff9a73;font-size:17px;opacity:0;transform:translate(-5px,5px);transition:.3s ease;pointer-events:none}
+#work .project:hover:after{opacity:1;transform:translate(0,0)}
+#work .project img,#work .project video{background:radial-gradient(ellipse at 50% 40%,#242126,#101013);object-position:center}
+#work .project-info{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 20px 20px}
+#work .project-info h3{font:600 clamp(15px,1.5vw,19px)/1.2 'Space Grotesk',sans-serif}
+#work .project-info p{font-size:10px;line-height:1.5;color:#a09a98;text-align:right}
+#work .project:hover .project-info h3{color:#ff9a73}
+#work .project.hide{display:none}
+@media(max-width:800px){
+ #work .filters{top:58px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding:10px 0}
+ #work .filters::-webkit-scrollbar{display:none}
+ #work .filter{white-space:nowrap;flex:0 0 auto;padding:9px 12px;font-size:10px}
+ #work .grid{gap:16px}
+ #work .project-info{padding:15px;align-items:flex-start;flex-direction:column;gap:5px}
+ #work .project-info p{text-align:left}
+ #work .project:before{left:10px;top:10px}
+}
+
 </style>
 </head>
 
