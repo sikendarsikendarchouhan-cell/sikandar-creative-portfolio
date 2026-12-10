@@ -223,6 +223,38 @@ footer{border-color:var(--line)}
  #work .project:before{left:10px;top:10px}
 }
 
+
+/* About — personal creative identity panel */
+.about-section{position:relative}
+.about-topline,.about-skill-heading{display:flex;justify-content:space-between;gap:14px;color:#8d8582;font:600 9px 'DM Sans',sans-serif;letter-spacing:2px}
+.about-topline{padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:28px}
+.about-dot,.about-copy h3 span{color:#ff7447}
+.about-grid{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,88px);align-items:center;margin-top:42px}
+.about-visual{position:relative;min-height:390px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:22px;background:radial-gradient(circle at 50% 44%,rgba(255,100,46,.18),transparent 42%),linear-gradient(145deg,#18171b,#0b0b0e);display:grid;place-items:center;isolation:isolate}
+.about-visual:before{content:"";position:absolute;inset:0;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(ellipse,black,transparent 75%);z-index:-1}
+.about-monogram{font:700 clamp(90px,13vw,160px)/1 'Space Grotesk';letter-spacing:-.13em;color:#f3e9e5;text-shadow:0 15px 55px rgba(255,100,46,.25);transform:rotate(-8deg)}
+.about-monogram span{color:#ff7447}
+.about-orbit{position:absolute;width:66%;aspect-ratio:1;border:1px solid rgba(255,154,115,.38);border-radius:50%;transform:rotateX(65deg) rotate(-24deg);animation:aboutOrbit 19s linear infinite}
+.orbit-b{width:84%;border-color:rgba(255,255,255,.16);transform:rotateY(65deg) rotate(35deg);animation-duration:25s;animation-direction:reverse}
+@keyframes aboutOrbit{to{rotate:360deg}}
+.about-visual-caption{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;gap:6px;text-align:right;font:600 8px 'DM Sans',sans-serif;letter-spacing:1.5px;color:#a9a09c}
+.about-visual-caption b{color:#ff9b75;font-size:9px}
+.about-index{position:absolute;bottom:18px;left:20px;color:#8f8885;font:600 9px 'DM Sans',sans-serif;letter-spacing:2px}
+.about-copy{max-width:650px}
+.about-kicker{color:#ff9168;font:600 10px 'DM Sans',sans-serif;letter-spacing:2px;margin-bottom:18px}
+.about-copy h3{font:600 clamp(32px,4.5vw,58px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.06em;margin-bottom:24px}
+.about-copy>p{color:#aaa;line-height:1.85;font-size:14px;margin-bottom:15px}
+.about-skill-heading{margin-top:30px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.about-grid .skills{gap:9px;margin-top:15px}
+.about-grid .skills span{padding:10px 14px;border-radius:8px;font-size:11px;background:rgba(255,255,255,.025)}
+@media(max-width:800px){
+ .about-grid{grid-template-columns:1fr;gap:28px;margin-top:28px}
+ .about-visual{min-height:290px}
+ .about-copy h3{font-size:38px}
+ .about-topline{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.about-orbit{animation:none}}
+
 </style>
 </head>
 
@@ -493,34 +525,27 @@ footer{border-color:var(--line)}
  </div>
 </section>
 
-<section class="section" id="about">
- <h2 class="heading">About Me.</h2>
+<section class="section about-section" id="about">
+ <div class="about-topline"><span>THE CREATIVE BEHIND THE WORK</span><span>SC. / 01</span></div>
+ <h2 class="heading">About Me<span class="about-dot">.</span></h2>
  <p class="sub">A creative mind with a passion for visual storytelling.</p>
 
  <div class="about-grid">
-  <div>
-   <h2 style="font-size:32px;font-family:'Space Grotesk'">
-    Creativity is more than design.
-   </h2>
+  <div class="about-visual">
+   <div class="about-orbit orbit-a"></div><div class="about-orbit orbit-b"></div>
+   <div class="about-monogram">SC<span>.</span></div>
+   <div class="about-visual-caption"><span>INDEPENDENT CREATIVE</span><b>DESIGN × MOTION</b></div>
+   <div class="about-index">01 — CREATIVE IDENTITY</div>
   </div>
-  <div class="about-text">
-   <p>
-    I'm a graphic designer and video editor passionate about creating
-    bold, modern and meaningful visual experiences.
-    I work across digital design, branding, posters, social media
-    creatives and video editing.
-   </p>
-   <p style="margin-top:20px">
-    My goal is to transform simple ideas into memorable creative work
-    through thoughtful design and storytelling.
-   </p>
+  <div class="about-copy">
+   <div class="about-kicker">HELLO, I'M SIKANDAR CHOUHAN</div>
+   <h3>Creativity is more than design<span>.</span></h3>
+   <p>I'm a graphic designer and video editor passionate about creating bold, modern and meaningful visual experiences. I work across digital design, branding, posters, social media creatives and video editing.</p>
+   <p>My goal is to transform simple ideas into memorable creative work through thoughtful design and storytelling.</p>
+   <div class="about-skill-heading"><span>TOOLS & CREATIVE SKILLS</span><span>06 AREAS</span></div>
    <div class="skills">
-    <span>Photoshop</span>
-    <span>After Effects</span>
-    <span>DaVinci Resolve</span>
-    <span>Graphic Design</span>
-    <span>Video Editing</span>
-    <span>Motion Design</span>
+    <span>Photoshop</span><span>After Effects</span><span>DaVinci Resolve</span>
+    <span>Graphic Design</span><span>Video Editing</span><span>Motion Design</span>
    </div>
   </div>
  </div>
