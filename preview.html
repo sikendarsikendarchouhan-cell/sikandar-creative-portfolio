@@ -289,6 +289,19 @@ footer{border-color:var(--line)}
 @media(max-width:480px){.services-section .services{grid-template-columns:1fr}.services-section .service{min-height:205px}}
 
 
+/* Smooth, lightweight media and interaction polish */
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.project{backface-visibility:hidden;transform:translateZ(0)}
+.project img,.project video{display:block}
+.portfolio-video{background:#111!important;max-width:100%;object-fit:contain}
+@media(hover:hover) and (pointer:fine){
+ .project{transition:transform .22s ease-out,border-color .3s,box-shadow .3s}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .project{transition:none!important}
+}
+
 /* Contact & footer — closing signature experience */
 .contact-topline{display:flex;justify-content:space-between;gap:12px;padding-bottom:18px;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1);color:#8d8582;font:600 9px 'DM Sans',sans-serif;letter-spacing:2px}
 .contact-section .contact{position:relative;min-height:490px;overflow:hidden;display:flex;align-items:center;padding:clamp(30px,7vw,88px);text-align:left;background:radial-gradient(ellipse at 78% 48%,rgba(255,91,38,.18),transparent 42%),linear-gradient(135deg,#19181c,#0a0a0d 72%);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.25)}
@@ -536,9 +549,8 @@ footer{border-color:var(--line)}
 
 <!-- MOTION GRAPHICS 01 -->
 <div class="project" data-category="motion">
-  <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
-    <source src="./motion-graphics/motion1.mp4?v=4" type="video/mp4">
+  <video class="portfolio-video" controls playsinline preload="none" style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
+    <source data-src="./motion-graphics/motion1.mp4?v=4" type="video/mp4">
   </video>
   <div class="project-info">
     <h3>Motion Graphics 01</h3>
@@ -548,9 +560,8 @@ footer{border-color:var(--line)}
 
 <!-- MOTION GRAPHICS 02 -->
 <div class="project" data-category="motion">
-  <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
-    <source src="./motion-graphics/motion2.mp4?v=4" type="video/mp4">
+  <video class="portfolio-video" controls playsinline preload="none" style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
+    <source data-src="./motion-graphics/motion2.mp4?v=4" type="video/mp4">
   </video>
   <div class="project-info">
     <h3>Motion Graphics 02</h3>
@@ -562,9 +573,8 @@ footer{border-color:var(--line)}
  
 <!-- VIDEO EDITING 01 -->
 <div class="project" data-category="video">
-  <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; height:auto; display:block;">
- <source src="./video-editing-fixed/edit1_web.mp4" type="video/mp4">
+  <video class="portfolio-video" controls playsinline preload="none" style="width:100%; aspect-ratio:16/9; display:block; background:#151515;">
+ <source data-src="./video-editing-fixed/edit1_web.mp4" type="video/mp4">
   </video>
   <div class="project-info">
     <h3>Video Editing 01</h3>
@@ -574,9 +584,8 @@ footer{border-color:var(--line)}
 
 <!-- VIDEO EDITING 02 -->
 <div class="project" data-category="video">
- <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; height:auto; display:block;">
-<source src="./video-editing-fixed/edit2_web.mp4" type="video/mp4">
+ <video class="portfolio-video" controls playsinline preload="none" style="width:100%; aspect-ratio:16/9; display:block; background:#151515;">
+<source data-src="./video-editing-fixed/edit2_web.mp4" type="video/mp4">
   </video>
   <div class="project-info">
     <h3>Video Editing 02</h3>
@@ -586,9 +595,8 @@ footer{border-color:var(--line)}
 
 <!-- VIDEO EDITING 03 -->
 <div class="project" data-category="video">
-  <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; height:auto; display:block;">
- <source src="./video-editing-fixed/edit3_web.mp4" type="video/mp4">
+  <video class="portfolio-video" controls playsinline preload="none" style="width:100%; aspect-ratio:16/9; display:block; background:#151515;">
+ <source data-src="./video-editing-fixed/edit3_web.mp4" type="video/mp4">
   </video>
   <div class="project-info">
     <h3>Video Editing 03</h3>
@@ -716,6 +724,53 @@ document.querySelectorAll('.project').forEach(card=>{
   card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg) translateY(-3px)';
  });
  card.addEventListener('pointerleave',()=>{card.style.transform=''});
+});
+
+/* Load video metadata only shortly before each video enters view.
+   This keeps the initial page lighter while making nearby videos ready sooner. */
+const portfolioVideos=document.querySelectorAll('.portfolio-video');
+const loadVideoMetadata=video=>{
+ const source=video.querySelector('source[data-src]');
+ if(!source||source.src)return;
+ source.src=source.dataset.src;
+ source.removeAttribute('data-src');
+ video.preload='metadata';
+ video.load();
+};
+if('IntersectionObserver' in window){
+ const videoObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    loadVideoMetadata(entry.target);
+    videoObserver.unobserve(entry.target);
+   }
+  });
+ },{rootMargin:'700px 0px'});
+ portfolioVideos.forEach(video=>videoObserver.observe(video));
+}else{
+ portfolioVideos.forEach(loadVideoMetadata);
+}
+
+/* Keep pointer tilt smooth by updating at most once per animation frame. */
+document.querySelectorAll('.project').forEach(card=>{
+ let tiltFrame=0;
+ card.addEventListener('pointermove',event=>{
+  if(window.innerWidth<900||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  if(tiltFrame)return;
+  const pointerX=event.clientX,pointerY=event.clientY;
+  tiltFrame=requestAnimationFrame(()=>{
+   const rect=card.getBoundingClientRect();
+   const x=(pointerX-rect.left)/rect.width-.5;
+   const y=(pointerY-rect.top)/rect.height-.5;
+   card.style.transform='perspective(900px) rotateX('+(-y*2.5)+'deg) rotateY('+(x*3.5)+'deg) translateY(-2px)';
+   tiltFrame=0;
+  });
+ });
+ card.addEventListener('pointerleave',()=>{
+  if(tiltFrame)cancelAnimationFrame(tiltFrame);
+  tiltFrame=0;
+  card.style.transform='';
+ });
 });
 
 const navToggle=document.querySelector('.nav-toggle');
