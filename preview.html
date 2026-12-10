@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SC Creative | 3D Redesign Preview</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#0b0b0b;color:#f5f5f5;
+ font-family:'DM Sans',sans-serif;
+}
+.container{width:90%;max-width:1200px;margin:auto}
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:25px 0;border-bottom:1px solid #222;
+}
+.logo{font-family:'Space Grotesk';font-size:20px;font-weight:700}
+.logo span{color:#ff5b26}
+nav a{color:#aaa;text-decoration:none;margin-left:25px;font-size:14px}
+nav a:hover{color:#ff5b26}
+.hero{
+ min-height:80vh;display:flex;flex-direction:column;
+ justify-content:center;padding:90px 0;
+}
+.tag{color:#ff5b26;font-size:13px;letter-spacing:3px;margin-bottom:25px}
+.hero h1{
+ font-family:'Space Grotesk';font-size:clamp(55px,10vw,120px);
+ line-height:.95;letter-spacing:-5px;
+}
+.hero h1 span{color:#ff5b26}
+.hero p{color:#aaa;max-width:600px;margin-top:30px;line-height:1.8}
+.buttons{display:flex;gap:15px;margin-top:35px;flex-wrap:wrap}
+.btn{
+ padding:14px 24px;text-decoration:none;border:1px solid #ff5b26;
+ color:#fff;border-radius:30px;transition:.3s;
+}
+.btn.primary{background:#ff5b26;color:#111}
+.btn:hover{background:#fff;color:#111;border-color:#fff}
+.section{padding:90px 0}
+.heading{
+ font-family:'Space Grotesk';font-size:42px;margin-bottom:15px
+}
+.sub{color:#888;margin-bottom:35px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:35px}
+.filter{
+ background:#171717;color:#aaa;border:1px solid #292929;
+ padding:10px 18px;border-radius:25px;cursor:pointer;
+}
+.filter.active,.filter:hover{
+ background:#ff5b26;color:#111;border-color:#ff5b26
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:25px;
+}
+.project{overflow:hidden;border-radius:12px;background:#151515}
+.project img{
+ width:100%;aspect-ratio:4/3;object-fit:contain;display:block;transition:transform .5s;
+
+}
+.project:hover img{transform:scale(1.04)}
+.project-info{padding:20px}
+.project-info h3{font-size:20px;margin-bottom:8px}
+.project-info p{font-size:13px;color:#888}
+.project.hide{display:none}
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:50px;
+}
+.about-text{color:#aaa;line-height:1.9}
+.skills{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.skills span{
+ border:1px solid #333;padding:12px 18px;border-radius:30px;color:#ccc
+}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{
+ border:1px solid #262626;padding:30px;border-radius:12px;
+ background:#121212;
+}
+.service h3{margin:15px 0;font-size:21px}
+.service p{color:#888;line-height:1.7;font-size:14px}
+.number{color:#ff5b26;font-size:13px}
+.contact{
+ background:#151515;border-radius:15px;padding:60px 35px;text-align:center
+}
+.contact h2{font-size:clamp(35px,6vw,65px);font-family:'Space Grotesk'}
+.contact p{color:#aaa;margin:20px 0}
+footer{
+ padding:30px 0;border-top:1px solid #222;
+ color:#777;font-size:13px;display:flex;
+ justify-content:space-between;gap:20px;flex-wrap:wrap
+}
+@media(max-width:800px){
+ .grid,.about-grid,.services{grid-template-columns:1fr}
+ nav a{margin-left:12px;font-size:12px}
+ .hero h1{letter-spacing:-3px}
+ .section{padding:60px 0}
+ .heading{font-size:32px}
+}
+
+/* ===== SC CREATIVE / PREMIUM MOTION UPGRADE ===== */
+:root{--accent:#ff642e;--muted:#92929a;--line:rgba(255,255,255,.11);--panel:#111114}
+body{background:radial-gradient(ellipse at 78% 10%,rgba(255,92,38,.10),transparent 28%),radial-gradient(ellipse at 10% 55%,rgba(85,75,150,.10),transparent 32%),#08080a;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.15;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.container{max-width:1320px}
+nav{position:sticky;top:0;z-index:50;padding:18px 0;background:rgba(8,8,10,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{font-size:22px;letter-spacing:-1px}
+nav a{transition:color .25s ease}
+.hero{min-height:88vh;position:relative;isolation:isolate;padding:110px 0 120px}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(47vw,570px);aspect-ratio:1;right:2%;top:12%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffbd91 0,#ff642e 12%,#a52b1c 32%,#30151b 56%,#0b0b0e 72%);filter:drop-shadow(0 0 85px rgba(255,91,38,.23));opacity:.83;animation:orbFloat 9s ease-in-out infinite;transform-style:preserve-3d}
+.hero:after{content:"SC.";position:absolute;z-index:-1;right:10%;top:28%;font:700 clamp(90px,17vw,220px)/1 'Space Grotesk';letter-spacing:-.1em;color:rgba(255,255,255,.12);text-shadow:0 25px 80px rgba(0,0,0,.8);transform:rotate(-10deg);pointer-events:none}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}50%{transform:translate3d(-18px,24px,35px) rotate(8deg)}}
+.tag{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,100,46,.3);background:rgba(255,100,46,.07);padding:10px 15px;border-radius:99px;letter-spacing:2px}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.hero h1{font-size:clamp(58px,9.5vw,132px);letter-spacing:-.075em;max-width:950px;text-shadow:0 15px 45px rgba(0,0,0,.4)}
+.hero h1 span{background:linear-gradient(100deg,#ffb08a,#ff642e 50%,#b83c23);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:520px;font-size:16px}
+.btn{border-radius:999px;padding:15px 25px;transition:transform .3s,box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(255,91,38,.2)}
+.section{padding:110px 0}
+.heading{font-size:clamp(36px,5vw,64px);letter-spacing:-.055em}
+.sub{font-size:15px}
+.filters{gap:9px}
+.filter{transition:all .25s;border-radius:99px}
+.grid{gap:22px;perspective:1200px}
+.project{position:relative;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:linear-gradient(145deg,#17171b,#0d0d10);transform-style:preserve-3d;transition:transform .35s ease,border-color .35s,box-shadow .35s}
+.project:hover{border-color:rgba(255,100,46,.48);box-shadow:0 24px 65px rgba(0,0,0,.4),0 0 35px rgba(255,100,46,.08)}
+.project img,.project video{transition:transform .6s cubic-bezier(.2,.7,.2,1);border-radius:16px 16px 0 0}
+.project:hover img{transform:scale(1.035)}
+.project-info{padding:22px}
+.project-info h3{letter-spacing:-.03em}
+.project-info p{letter-spacing:.04em}
+.about-grid{align-items:start}
+.about-grid>div:first-child h2{font-size:clamp(36px,5vw,66px)!important;line-height:1.05;letter-spacing:-.06em;max-width:480px}
+.skills span{background:rgba(255,255,255,.025);transition:.25s}
+.skills span:hover{border-color:var(--accent);color:#fff;transform:translateY(-3px)}
+.service{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));transition:transform .35s,border-color .35s,background .35s}
+.service:after{content:"";position:absolute;width:130px;height:130px;right:-65px;top:-65px;border-radius:50%;background:rgba(255,100,46,.10);filter:blur(28px);transition:.35s}
+.service:hover{transform:translateY(-7px);border-color:rgba(255,100,46,.45);background:linear-gradient(145deg,rgba(255,100,46,.09),rgba(255,255,255,.015))}
+.service:hover:after{transform:scale(1.5)}
+.number{letter-spacing:2px}
+.contact{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 50% 120%,rgba(255,91,38,.22),transparent 55%),linear-gradient(145deg,#17171b,#0c0c0e);border-radius:24px}
+.contact:before{content:"";position:absolute;width:260px;height:260px;left:-100px;top:-140px;border-radius:50%;border:1px solid rgba(255,255,255,.09);box-shadow:0 0 0 25px rgba(255,255,255,.015),0 0 0 55px rgba(255,255,255,.012)}
+.contact h2{letter-spacing:-.06em}
+footer{border-color:var(--line)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+ .hero{min-height:78vh;padding:90px 0}
+ .hero:before{width:70vw;right:-15%;top:20%;opacity:.38}
+ .hero:after{right:0;top:37%;font-size:36vw;opacity:.6}
+ .hero h1{letter-spacing:-.07em}
+ .section{padding:75px 0}
+ nav{padding:15px 0}
+ nav a{margin-left:9px}
+ .project{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+
+<body>
+<div style="position:fixed;z-index:9999;top:10px;right:12px;padding:8px 13px;border:1px solid rgba(255,100,46,.55);border-radius:30px;background:rgba(8,8,10,.82);backdrop-filter:blur(12px);color:#ff9b73;font:600 10px 'DM Sans',sans-serif;letter-spacing:1.5px">3D REDESIGN PREVIEW</div>
+
+<div class="container">
+
+<nav>
+ <div class="logo">SC<span>.</span> CREATIVE</div>
+ <div>
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="tag">GRAPHIC DESIGNER · VIDEO EDITOR</div>
+ <h1>DESIGN<br>THAT <span>MATTERS.</span></h1>
+ <p>
+  I create impactful visual experiences through graphic design,
+  branding, motion graphics and video editing.
+  Turning ideas into powerful visuals.
+ </p>
+ <div class="buttons">
+  <a class="btn primary" href="#work">Explore My Work ↗</a>
+  <a class="btn" href="#contact">Let's Connect</a>
+ </div>
+</section>
+
+<section class="section" id="work">
+ <h2 class="heading">Selected Work.</h2>
+ <p class="sub">A collection of creative projects and visual experiments.</p>
+
+ <div class="filters">
+  <button class="filter active" data-filter="all">All Work</button>
+  <button class="filter" data-filter="typography">Typography</button>
+  <button class="filter" data-filter="social">Social Media</button>
+  <button class="filter" data-filter="poster">Poster</button>
+  <button class="filter" data-filter="branding">Branding</button>
+  <button class="filter" data-filter="product">Product</button>
+  <button class="filter" data-filter="motion">Motion Graphics</button>
+  <button class="filter" data-filter="video">Video Editing</button>
+ </div>
+
+ <div class="grid">
+  
+
+<div class="project" data-category="social">
+  <img loading="lazy" decoding="async" src="./social-media-posts/social.png" alt="Social Media Post 1">
+  <div class="project-info">
+    <h3>Social Media Design 01</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="social">
+  <img loading="lazy" decoding="async" src="./social-media-posts/social2.png" alt="Social Media Post 2">
+  <div class="project-info">
+    <h3>Social Media Design 02</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="social">
+  <img loading="lazy" decoding="async" src="./social-media-posts/social3.jpeg" alt="Social Media Post 3">
+  <div class="project-info">
+    <h3>Social Media Design 03</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="social">
+  <img loading="lazy" decoding="async" src="./social-media-posts/social4.jpeg" alt="Social Media Post 4">
+  <div class="project-info">
+    <h3>Social Media Design 04</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="social">
+  <img loading="lazy" decoding="async" src="./social-media-posts/social5.png" alt="Social Media Post 5">
+  <div class="project-info">
+    <h3>Social Media Design 05</h3>
+    <p>Social Media · Graphic Design</p>
+  </div>
+</div>
+
+
+<!-- TYPOGRAPHY PROJECTS -->
+
+<div class="project" data-category="typography">
+  <img loading="lazy" decoding="async" src="./typography/typo1.png" alt="Typography Design 01">
+  <div class="project-info">
+    <h3>Typography Design 01</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="typography">
+  <img loading="lazy" decoding="async" src="./typography/typo2.png" alt="Typography Design 02">
+  <div class="project-info">
+    <h3>Typography Design 02</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="typography">
+  <img loading="lazy" decoding="async" src="./typography/typo3.png" alt="Typography Design 03">
+  <div class="project-info">
+    <h3>Typography Design 03</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="typography">
+  <img loading="lazy" decoding="async" src="./typography/typo4.png" alt="Typography Design 04">
+  <div class="project-info">
+    <h3>Typography Design 04</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="typography">
+  <img loading="lazy" decoding="async" src="./typography/typo5.png" alt="Typography Design 05">
+  <div class="project-info">
+    <h3>Typography Design 05</h3>
+    <p>Typography · Creative Design</p>
+  </div>
+</div>
+<div class="project" data-category="poster">
+  <img loading="lazy" decoding="async" src="./poster-design/poster1.png" alt="Poster Design 01">
+  <div class="project-info">
+    <h3>Poster Design 01</h3>
+    <p>Poster Design · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="poster">
+  <img loading="lazy" decoding="async" src="./poster-design/poster2.png" alt="Poster Design 02">
+  <div class="project-info">
+    <h3>Poster Design 02</h3>
+    <p>Poster Design · Creative Design</p>
+  </div>
+</div>
+
+<div class="project" data-category="poster">
+  <img loading="lazy" decoding="async" src="./poster-design/poster3.png" alt="Poster Design 03">
+  <div class="project-info">
+    <h3>Poster Design 03</h3>
+    <p>Poster Design · Creative Design</p>
+  </div>
+</div>
+
+  <div class="project" data-category="branding">
+<img loading="lazy" decoding="async" src="./branding/brand.png" alt="Brand Identity">
+  <div class="project-info">
+    <h3>Brand Identity</h3>
+    <p>Branding · Logo Design</p>
+  </div>
+</div>
+ <div class="project" data-category="product">
+  <img loading="lazy" decoding="async" src="./product-design/product1.jpeg" alt="Product Design 01">
+  <div class="project-info">
+    <h3>Product Design 01</h3>
+    <p>Product Design · Advertising</p>
+  </div>
+</div>
+
+<div class="project" data-category="product">
+  <img loading="lazy" decoding="async" src="./product-design/product2.png" alt="Product Design 02">
+  <div class="project-info">
+    <h3>Product Design 02</h3>
+    <p>Product Design · Advertising</p>
+  </div>
+</div>
+
+<div class="project" data-category="product">
+  <img loading="lazy" decoding="async" src="./product-design/product3.png" alt="Product Design 03">
+  <div class="project-info">
+    <h3>Product Design 03</h3>
+    <p>Product Design · Advertising</p>
+  </div>
+</div>
+
+
+<!-- MOTION GRAPHICS 01 -->
+<div class="project" data-category="motion">
+  <video controls playsinline loading="lazy" preload="none"
+    style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
+    <source src="./motion-graphics/motion1.mp4?v=4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Motion Graphics 01</h3>
+    <p>Motion Graphics · Animation</p>
+  </div>
+</div>
+
+<!-- MOTION GRAPHICS 02 -->
+<div class="project" data-category="motion">
+  <video controls playsinline loading="lazy" preload="none"
+    style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
+    <source src="./motion-graphics/motion2.mp4?v=4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Motion Graphics 02</h3>
+    <p>Motion Graphics · Animation</p>
+  </div>
+</div>
+
+
+ 
+<!-- VIDEO EDITING 01 -->
+<div class="project" data-category="video">
+  <video controls playsinline loading="lazy" preload="none"
+    style="width:100%; height:auto; display:block;">
+ <source src="./video-editing-fixed/edit1_web.mp4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Video Editing 01</h3>
+    <p>Video Editing · Cinematic Edit</p>
+  </div>
+</div>
+
+<!-- VIDEO EDITING 02 -->
+<div class="project" data-category="video">
+ <video controls playsinline loading="lazy" preload="none"
+    style="width:100%; height:auto; display:block;">
+<source src="./video-editing-fixed/edit2_web.mp4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Video Editing 02</h3>
+    <p>Video Editing · Creative Edit</p>
+  </div>
+</div>
+
+<!-- VIDEO EDITING 03 -->
+<div class="project" data-category="video">
+  <video controls playsinline loading="lazy" preload="none"
+    style="width:100%; height:auto; display:block;">
+ <source src="./video-editing-fixed/edit3_web.mp4" type="video/mp4">
+  </video>
+  <div class="project-info">
+    <h3>Video Editing 03</h3>
+    <p>Video Editing · Professional Edit</p>
+  </div>
+</div>
+
+
+  <div class="project" data-category="social">
+   <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=80" alt="Creative campaign">
+   <div class="project-info"><h3>Creative Campaign</h3><p>Social Media · Campaign</p></div>
+  </div>
+
+ </div>
+</section>
+
+<section class="section" id="about">
+ <h2 class="heading">About Me.</h2>
+ <p class="sub">A creative mind with a passion for visual storytelling.</p>
+
+ <div class="about-grid">
+  <div>
+   <h2 style="font-size:32px;font-family:'Space Grotesk'">
+    Creativity is more than design.
+   </h2>
+  </div>
+  <div class="about-text">
+   <p>
+    I'm a graphic designer and video editor passionate about creating
+    bold, modern and meaningful visual experiences.
+    I work across digital design, branding, posters, social media
+    creatives and video editing.
+   </p>
+   <p style="margin-top:20px">
+    My goal is to transform simple ideas into memorable creative work
+    through thoughtful design and storytelling.
+   </p>
+   <div class="skills">
+    <span>Photoshop</span>
+    <span>After Effects</span>
+    <span>DaVinci Resolve</span>
+    <span>Graphic Design</span>
+    <span>Video Editing</span>
+    <span>Motion Design</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="services">
+ <h2 class="heading">What I Do.</h2>
+ <p class="sub">Creative services for brands, businesses and creators.</p>
+
+ <div class="services">
+  <div class="service">
+   <div class="number">01</div>
+   <h3>Graphic Design</h3>
+   <p>Posters, typography, digital creatives and visual communication.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">02</div>
+   <h3>Brand Identity</h3>
+   <p>Logos, brand identity, creative direction and branding assets.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">03</div>
+   <h3>Video Editing</h3>
+   <p>Creative reels, cinematic edits, promotional and social videos.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">04</div>
+   <h3>Social Media</h3>
+   <p>Social media posts, campaigns and creative content.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">05</div>
+   <h3>Motion Graphics</h3>
+   <p>Animations, motion design and engaging visual storytelling.</p>
+  </div>
+
+  <div class="service">
+   <div class="number">06</div>
+   <h3>Product Design</h3>
+   <p>Product advertising, promotional visuals and creative presentation.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="contact">
+  <div class="tag">LET'S CREATE SOMETHING</div>
+  <h2>Have a project<br>in mind?</h2>
+  <p>Let's work together and bring your ideas to life.</p>
+  <div class="buttons" style="justify-content:center">
+   <a class="btn primary" href="mailto:Sikendarsikendarchouhan@gmail.com">Email Me ↗</a>
+   <a class="btn" href="https://wa.me/919468940061">WhatsApp ↗</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div>© 2026 SC Creative. All rights reserved.</div>
+ <div>Designed with creativity.</div>
+</footer>
+
+</div>
+
+<script>
+const buttons=document.querySelectorAll('.filter');
+const projects=document.querySelectorAll('.project');
+
+buttons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  buttons.forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  const filter=button.dataset.filter;
+
+  projects.forEach(project=>{
+   if(filter==='all'||project.dataset.category===filter){
+    project.classList.remove('hide');
+   }else{
+    project.classList.add('hide');
+   }
+  });
+ });
+});
+
+/* Premium scroll reveal and subtle 3D card movement */
+const revealTargets=document.querySelectorAll('.hero .tag,.hero h1,.hero p,.hero .buttons,.section .heading,.section .sub,.project,.about-grid,.service,.contact');
+revealTargets.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window){
+ const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}});
+ },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ revealTargets.forEach(el=>revealObserver.observe(el));
+}else{revealTargets.forEach(el=>el.classList.add('is-visible'))}
+document.querySelectorAll('.project').forEach(card=>{
+ card.addEventListener('pointermove',e=>{
+  if(window.innerWidth<900)return;
+  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg) translateY(-3px)';
+ });
+ card.addEventListener('pointerleave',()=>{card.style.transform=''});
+});
+
+</script>
+
+</body>
+</html>
