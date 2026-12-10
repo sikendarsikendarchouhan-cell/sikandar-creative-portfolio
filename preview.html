@@ -4,10 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
 <title>SC Creative | 3D Redesign Preview</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* Privacy-first: use system font stacks; no third-party font requests. */
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -322,7 +323,7 @@ footer{border-color:var(--line)}
 <body>
 
 <div class="scroll-progress" aria-hidden="true"></div>
-<div class="container">
+<div class="container" id="top">
 
 <nav>
  <div class="logo">SC<span>.</span> CREATIVE</div>
