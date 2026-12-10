@@ -289,6 +289,14 @@ footer{border-color:var(--line)}
 @media(max-width:480px){.services-section .services{grid-template-columns:1fr}.services-section .service{min-height:205px}}
 
 
+/* Image loading: reserve space and keep decoded thumbnails ready */
+.project img{
+ width:100%;
+ aspect-ratio:4/3;
+ object-fit:contain;
+ background:#111;
+}
+.project img[loading="lazy"]{content-visibility:auto}
 /* Faster off-screen rendering without changing the visual design */
 @supports(content-visibility:auto){
  .about-section,.services-section,.contact-section{content-visibility:auto;contain-intrinsic-size:auto 850px}
@@ -734,6 +742,25 @@ document.querySelectorAll('.project').forEach(card=>{
 
 /* Load lightweight metadata near the viewport; start buffering the selected
    clip as soon as the visitor shows intent (hover, focus or touch). */
+/* Warm image requests before they enter the viewport; decode off the critical path. */
+const portfolioImages=document.querySelectorAll('.project img[loading="lazy"]');
+if('IntersectionObserver' in window){
+ const imageObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    const img=entry.target;
+    img.loading='eager';
+    img.decoding='async';
+    if(img.decode)img.decode().catch(()=>{});
+    imageObserver.unobserve(img);
+   }
+  });
+ },{rootMargin:'900px 0px'});
+ portfolioImages.forEach(img=>imageObserver.observe(img));
+}else{
+ portfolioImages.forEach(img=>{img.loading='eager';img.decoding='async'});
+}
+
 const portfolioVideos=document.querySelectorAll('.portfolio-video');
 const loadedVideoSources=new WeakSet();
 const prepareVideo=video=>{
