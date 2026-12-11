@@ -133,6 +133,8 @@ nav a{transition:color .25s ease}
 .filter{transition:all .25s;border-radius:99px}
 .grid{gap:22px;perspective:1200px}
 .project{position:relative;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:linear-gradient(145deg,#17171b,#0d0d10);transform-style:preserve-3d;transition:transform .35s ease,border-color .35s,box-shadow .35s}
+/* Defer off-screen card rendering; intrinsic size prevents layout jumps. */
+#work .project{content-visibility:auto;contain-intrinsic-size:auto 420px}
 .project:hover{border-color:rgba(255,100,46,.48);box-shadow:0 24px 65px rgba(0,0,0,.4),0 0 35px rgba(255,100,46,.08)}
 .project img,.project video{transition:transform .6s cubic-bezier(.2,.7,.2,1);border-radius:16px 16px 0 0}
 .project:hover img{transform:scale(1.035)}
@@ -382,7 +384,7 @@ footer{border-color:var(--line)}
 </div>
 
 <div class="project" data-category="social">
-  <img loading="eager" fetchpriority="high" decoding="async" src="./social-media-posts/social2.png" alt="Social Media Post 2">
+  <img loading="lazy" fetchpriority="low" decoding="async" src="./social-media-posts/social2.png" alt="Social Media Post 2">
   <div class="project-info">
     <h3>Social Media Design 02</h3>
     <p>Social Media · Graphic Design</p>
