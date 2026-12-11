@@ -342,7 +342,7 @@ footer{border-color:var(--line)}
   
 
 <div class="project" data-category="social">
-  <img loading="lazy" decoding="async" src="./social-media-posts/social.png" alt="Social Media Post 1">
+  <img loading="eager" fetchpriority="high" decoding="async" src="./social-media-posts/social.png" alt="Social Media Post 1">
   <div class="project-info">
     <h3>Social Media Design 01</h3>
     <p>Social Media · Graphic Design</p>
@@ -350,7 +350,7 @@ footer{border-color:var(--line)}
 </div>
 
 <div class="project" data-category="social">
-  <img loading="lazy" decoding="async" src="./social-media-posts/social2.png" alt="Social Media Post 2">
+  <img loading="eager" fetchpriority="high" decoding="async" src="./social-media-posts/social2.png" alt="Social Media Post 2">
   <div class="project-info">
     <h3>Social Media Design 02</h3>
     <p>Social Media · Graphic Design</p>
@@ -629,6 +629,29 @@ buttons.forEach(button=>{
 });
 
 
+/* Media loading: prioritize the first gallery row and warm up videos only when needed. */
+const galleryVideos=document.querySelectorAll('#work video');
+if('IntersectionObserver' in window){
+ const videoWarmup=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    const video=entry.target;
+    if(video.preload==='none'){video.preload='metadata';video.load();}
+    videoWarmup.unobserve(video);
+   }
+  });
+ },{rootMargin:'450px 0px'});
+ galleryVideos.forEach(video=>videoWarmup.observe(video));
+}
+galleryVideos.forEach(video=>{
+ const warmVideo=()=>{
+  if(video.preload!=='auto'){video.preload='auto';video.load();}
+ };
+ video.addEventListener('pointerenter',warmVideo,{once:true,passive:true});
+ video.addEventListener('focus',warmVideo,{once:true});
+ video.addEventListener('touchstart',warmVideo,{once:true,passive:true});
+});
+ 
 const progressBar=document.querySelector('.scroll-progress');
 const updateProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=(max>0?(window.scrollY/max)*100:0)+'%'};
 window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
