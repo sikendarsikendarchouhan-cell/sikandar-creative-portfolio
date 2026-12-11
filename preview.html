@@ -188,8 +188,8 @@ footer{border-color:var(--line)}
 @media(prefers-reduced-motion:reduce){.hero-core,.hero-ring,.float-chip{animation:none}}
 
 
-.signature-marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);background:linear-gradient(90deg,rgba(255,100,46,.055),rgba(255,255,255,.015),rgba(255,100,46,.055));padding:17px 0;transform:rotate(-1deg) scale(1.01)}
-.marquee-track{display:flex;align-items:center;justify-content:flex-start;gap:30px;width:max-content;animation:marqueeMove 32s linear infinite}
+.signature-marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);background:linear-gradient(90deg,rgba(255,100,46,.055),rgba(255,255,255,.015),rgba(255,100,46,.055));padding:17px 0;transform:none}
+.marquee-track{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 30px;width:100%;animation:none}
 .marquee-track span{font:600 11px 'DM Sans',sans-serif;letter-spacing:3px;color:#c8c3c0;white-space:nowrap}
 .marquee-track i{font-style:normal;color:#ff7447;font-size:16px}
 @keyframes marqueeMove{to{transform:translateX(-50%)}}
@@ -315,8 +315,7 @@ footer{border-color:var(--line)}
 
 <div class="signature-marquee" aria-label="SC Creative disciplines">
  <div class="marquee-track">
-  <span>CREATIVE DIRECTION</span><i>✳</i><span>GRAPHIC DESIGN</span><i>✳</i><span>MOTION DESIGN</span><i>✳</i><span>VISUAL STORYTELLING</span><i>✳</i>
-  <span>CREATIVE DIRECTION</span><i>✳</i><span>GRAPHIC DESIGN</span><i>✳</i><span>MOTION DESIGN</span><i>✳</i><span>VISUAL STORYTELLING</span><i>✳</i>
+  <span>CREATIVE DIRECTION</span><i>✳</i><span>GRAPHIC DESIGN</span><i>✳</i><span>MOTION DESIGN</span><i>✳</i><span>VISUAL STORYTELLING</span>
  </div>
 </div>
 
