@@ -189,7 +189,7 @@ footer{border-color:var(--line)}
 
 
 .signature-marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);background:linear-gradient(90deg,rgba(255,100,46,.055),rgba(255,255,255,.015),rgba(255,100,46,.055));padding:17px 0;transform:none}
-.marquee-track{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 30px;width:100%;animation:none}
+.marquee-track{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:16px 30px;width:max-content;animation:marqueeMove 28s linear infinite}
 .marquee-track span{font:600 11px 'DM Sans',sans-serif;letter-spacing:3px;color:#c8c3c0;white-space:nowrap}
 .marquee-track i{font-style:normal;color:#ff7447;font-size:16px}
 @keyframes marqueeMove{to{transform:translateX(-50%)}}
@@ -197,9 +197,10 @@ footer{border-color:var(--line)}
 @media(max-width:800px){.signature-marquee{padding:13px 0}.marquee-track{gap:20px}.marquee-track span{font-size:9px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
-/* Final marquee lock: keep the discipline strip perfectly straight and completely still. */
+/* Keep the strip perfectly horizontal while allowing a smooth ticker motion. */
 .signature-marquee{transform:none!important;rotate:none!important}
-.signature-marquee .marquee-track{animation:none!important;transform:none!important;translate:none!important;left:auto!important;position:static!important;width:100%!important;display:flex!important;justify-content:center!important;flex-wrap:wrap!important}
+.signature-marquee .marquee-track{animation:marqueeMove 28s linear infinite!important;transform:translateX(0);translate:none!important;left:auto!important;position:relative!important;width:max-content!important;display:flex!important;justify-content:flex-start!important;flex-wrap:nowrap!important}
+@media(prefers-reduced-motion:reduce){.signature-marquee .marquee-track{animation:none!important;transform:none!important}}
 
 
 /* Selected work gallery — premium editorial treatment */
@@ -317,6 +318,7 @@ footer{border-color:var(--line)}
 
 <div class="signature-marquee" aria-label="SC Creative disciplines">
  <div class="marquee-track">
+  <span>CREATIVE DIRECTION</span><i>✳</i><span>GRAPHIC DESIGN</span><i>✳</i><span>MOTION DESIGN</span><i>✳</i><span>VISUAL STORYTELLING</span>
   <span>CREATIVE DIRECTION</span><i>✳</i><span>GRAPHIC DESIGN</span><i>✳</i><span>MOTION DESIGN</span><i>✳</i><span>VISUAL STORYTELLING</span>
  </div>
 </div>
