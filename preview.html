@@ -279,6 +279,27 @@ footer{border-color:var(--line)}
 @media(max-width:800px){.services-section .services{grid-template-columns:1fr 1fr;gap:12px}.services-section .service{min-height:230px;padding:17px}.services-section .service h3{font-size:18px}.service-symbol{width:42px;height:42px}}
 @media(max-width:480px){.services-section .services{grid-template-columns:1fr}.services-section .service{min-height:205px}}
 
+
+/* Project inquiry form — matches the existing contact panel. */
+.inquiry-wrap{position:relative;z-index:1;max-width:760px;margin:54px auto 0;padding:30px;text-align:left;border:1px solid rgba(255,255,255,.10);border-radius:20px;background:rgba(8,8,10,.30);backdrop-filter:blur(10px)}
+.inquiry-heading{text-align:center;margin-bottom:25px}
+.inquiry-heading>span{font-size:10px;font-weight:800;letter-spacing:2.2px;color:#ff8a62}
+.inquiry-heading h3{margin:10px 0;font:700 clamp(23px,3vw,32px)/1.2 'Space Grotesk';letter-spacing:-.04em}
+.inquiry-heading h3 span{color:var(--accent,#ff6b3d)}
+.inquiry-heading p{margin:0;color:#aaa;font-size:13px;line-height:1.6}
+.inquiry-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inquiry-form label{display:flex;flex-direction:column;gap:8px;color:#e8e5e3;font-size:12px;font-weight:700;letter-spacing:.3px}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(255,255,255,.045);color:#fff;padding:13px 14px;font-size:13px;font-family:inherit;outline:none;transition:border-color .2s,background .2s}
+.inquiry-form input::placeholder,.inquiry-form textarea::placeholder{color:#858585}
+.inquiry-form select{color-scheme:dark}
+.inquiry-form select option{background:#17171b;color:#fff}
+.inquiry-form textarea{resize:vertical;min-height:112px}
+.inquiry-form input:focus,.inquiry-form select:focus,.inquiry-form textarea:focus{border-color:rgba(255,112,68,.8);background:rgba(255,255,255,.07)}
+.inquiry-message{grid-column:1/-1}
+.inquiry-submit{justify-self:start;border:0;cursor:pointer;font-size:13px;font-family:inherit}
+.inquiry-note{grid-column:1/-1;margin:0;color:#888;font-size:11px;line-height:1.5}
+@media(max-width:620px){.inquiry-wrap{padding:20px 16px;margin-top:38px}.inquiry-form{grid-template-columns:1fr}.inquiry-message,.inquiry-note{grid-column:auto}.inquiry-submit{width:100%}}
+
 </style>
 </head>
 
@@ -597,6 +618,32 @@ footer{border-color:var(--line)}
    <a class="btn primary" href="mailto:Sikendarsikendarchouhan@gmail.com">Email Me ↗</a>
    <a class="btn" href="https://wa.me/919468940061">WhatsApp ↗</a>
   </div>
+  <div class="inquiry-wrap">
+   <div class="inquiry-heading">
+    <span>PROJECT INQUIRY</span>
+    <h3>Tell me about your idea<span>.</span></h3>
+    <p>Share a few details and your email app will open with a ready-to-send inquiry.</p>
+   </div>
+   <form class="inquiry-form" id="project-inquiry-form">
+    <label>Your name<input type="text" name="name" placeholder="Enter your name" autocomplete="name" required></label>
+    <label>Your email<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+    <label>Project type
+     <select name="project" required>
+      <option value="" disabled selected>Select a service</option>
+      <option>Graphic Design</option><option>Brand Identity</option><option>Video Editing</option><option>Social Media Design</option><option>Motion Graphics</option><option>Product Advertising</option><option>Other</option>
+     </select>
+    </label>
+    <label>Estimated budget
+     <select name="budget">
+      <option value="" selected>Choose a budget (optional)</option>
+      <option>Under ₹2,000</option><option>₹2,000–₹5,000</option><option>₹5,000–₹10,000</option><option>₹10,000–₹25,000</option><option>₹25,000+</option><option>Let's discuss</option>
+     </select>
+    </label>
+    <label class="inquiry-message">Project details<textarea name="message" rows="4" placeholder="Tell me a little about your project..." required></textarea></label>
+    <button class="btn primary inquiry-submit" type="submit">Prepare Inquiry ↗</button>
+    <p class="inquiry-note">Your details are not stored on this website. Your email app opens so you can review and send the message yourself.</p>
+   </form>
+  </div>
  </div>
 </section>
 
@@ -673,6 +720,28 @@ document.querySelectorAll('.project').forEach(card=>{
  });
  card.addEventListener('pointerleave',()=>{card.style.transform=''});
 });
+
+
+/* Prepare the inquiry email locally; this page does not store form submissions. */
+const inquiryForm=document.getElementById('project-inquiry-form');
+if(inquiryForm){
+ inquiryForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!inquiryForm.reportValidity())return;
+  const data=new FormData(inquiryForm);
+  const subject='Project Inquiry — '+data.get('project');
+  const body=[
+   'Name: '+data.get('name'),
+   'Email: '+data.get('email'),
+   'Project type: '+data.get('project'),
+   'Estimated budget: '+(data.get('budget')||'Not specified'),
+   '',
+   'Project details:',
+   data.get('message')
+  ].join('\n');
+  window.location.href='mailto:Sikendarsikendarchouhan@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ });
+}
 
 </script>
 
