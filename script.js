@@ -26,6 +26,24 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
+
+  const filterButtons = document.querySelectorAll(".filter-button");
+  const workCards = document.querySelectorAll(".work-card");
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const selected = button.dataset.filter;
+      filterButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      workCards.forEach(card => {
+        const visible = selected === "all" || card.dataset.category === selected;
+        card.classList.toggle("is-hidden", !visible);
+      });
+    });
+  });
+
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
