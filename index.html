@@ -1,480 +1,134 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sikandar Chouhan | Creative Designer</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:#0b0b0b;color:#f5f5f5;
- font-family:'DM Sans',sans-serif;
-}
-.container{width:90%;max-width:1200px;margin:auto}
-nav{
- display:flex;justify-content:space-between;align-items:center;
- padding:25px 0;border-bottom:1px solid #222;
-}
-.logo{font-family:'Space Grotesk';font-size:20px;font-weight:700}
-.logo span{color:#ff5b26}
-nav a{color:#aaa;text-decoration:none;margin-left:25px;font-size:14px}
-nav a:hover{color:#ff5b26}
-.hero{
- min-height:80vh;display:flex;flex-direction:column;
- justify-content:center;padding:90px 0;
-}
-.tag{color:#ff5b26;font-size:13px;letter-spacing:3px;margin-bottom:25px}
-.hero h1{
- font-family:'Space Grotesk';font-size:clamp(55px,10vw,120px);
- line-height:.95;letter-spacing:-5px;
-}
-.hero h1 span{color:#ff5b26}
-.hero p{color:#aaa;max-width:600px;margin-top:30px;line-height:1.8}
-.buttons{display:flex;gap:15px;margin-top:35px;flex-wrap:wrap}
-.btn{
- padding:14px 24px;text-decoration:none;border:1px solid #ff5b26;
- color:#fff;border-radius:30px;transition:.3s;
-}
-.btn.primary{background:#ff5b26;color:#111}
-.btn:hover{background:#fff;color:#111;border-color:#fff}
-.section{padding:90px 0}
-.heading{
- font-family:'Space Grotesk';font-size:42px;margin-bottom:15px
-}
-.sub{color:#888;margin-bottom:35px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:35px}
-.filter{
- background:#171717;color:#aaa;border:1px solid #292929;
- padding:10px 18px;border-radius:25px;cursor:pointer;
-}
-.filter.active,.filter:hover{
- background:#ff5b26;color:#111;border-color:#ff5b26
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:25px;
-}
-.project{overflow:hidden;border-radius:12px;background:#151515}
-.project img{
- width:100%;aspect-ratio:4/3;object-fit:contain;display:block;transition:transform .5s;
-
-}
-.project:hover img{transform:scale(1.04)}
-.project-info{padding:20px}
-.project-info h3{font-size:20px;margin-bottom:8px}
-.project-info p{font-size:13px;color:#888}
-.project.hide{display:none}
-.about-grid{
- display:grid;grid-template-columns:1fr 1fr;gap:50px;
-}
-.about-text{color:#aaa;line-height:1.9}
-.skills{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
-.skills span{
- border:1px solid #333;padding:12px 18px;border-radius:30px;color:#ccc
-}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.service{
- border:1px solid #262626;padding:30px;border-radius:12px;
- background:#121212;
-}
-.service h3{margin:15px 0;font-size:21px}
-.service p{color:#888;line-height:1.7;font-size:14px}
-.number{color:#ff5b26;font-size:13px}
-.contact{
- background:#151515;border-radius:15px;padding:60px 35px;text-align:center
-}
-.contact h2{font-size:clamp(35px,6vw,65px);font-family:'Space Grotesk'}
-.contact p{color:#aaa;margin:20px 0}
-footer{
- padding:30px 0;border-top:1px solid #222;
- color:#777;font-size:13px;display:flex;
- justify-content:space-between;gap:20px;flex-wrap:wrap
-}
-@media(max-width:800px){
- .grid,.about-grid,.services{grid-template-columns:1fr}
- nav a{margin-left:12px;font-size:12px}
- .hero h1{letter-spacing:-3px}
- .section{padding:60px 0}
- .heading{font-size:32px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Sikandar Chouhan — visual design, motion graphics, video editing and visual effects.">
+  <title>Sikandar Chouhan — Visual Designer & Motion Artist</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <script defer src="./script.js"></script>
 </head>
-
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Sikandar Chouhan home">
+      <span class="brand-mark">SC<span class="brand-dot">.</span></span>
+      <span class="brand-caption">INDEPENDENT CREATIVE</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#expertise">Expertise</a>
+      <a href="#approach">Approach</a>
+      <a href="#about">About</a>
+      <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+    </nav>
+  </header>
 
-<div class="container">
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> VISUAL DESIGNER &amp; MOTION ARTIST</p>
+        <h1>Making ideas<br>feel <span class="italic-word">visual.</span></h1>
+        <p class="hero-intro">I shape thoughtful visual experiences through graphic design, motion, video and digital craft.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#expertise">Explore capabilities <span>↘</span></a>
+          <span class="availability"><i></i> Available for select projects</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-core"><span>SC</span><i></i></div>
+        <div class="art-cross cross-a"></div><div class="art-cross cross-b"></div>
+        <span class="art-index">FIG. 001 / VISUAL SYSTEM</span>
+        <span class="art-coordinate">26°05' N&nbsp; 74°19' E</span>
+      </div>
+      <div class="hero-foot">
+        <span>BASED IN INDIA · WORKING WORLDWIDE</span>
+        <a href="#expertise">SCROLL TO EXPLORE <span>↓</span></a>
+      </div>
+    </section>
 
-<nav>
- <div class="logo">SC<span>.</span> CREATIVE</div>
- <div>
-  <a href="#work">Work</a>
-  <a href="#about">About</a>
-  <a href="#services">Services</a>
-  <a href="#contact">Contact</a>
- </div>
-</nav>
+    <section class="intro-band section-shell reveal" id="about">
+      <p class="eyebrow">01 / THE PRACTICE</p>
+      <div>
+        <h2>Design with intention.<br><span>Motion with meaning.</span></h2>
+        <p class="body-copy">A considered approach to visuals — balancing clarity, detail and feeling. From a single frame to a moving image, every element has a reason to be there.</p>
+      </div>
+    </section>
 
-<section class="hero">
- <div class="tag">GRAPHIC DESIGNER · VIDEO EDITOR</div>
- <h1>DESIGN<br>THAT <span>MATTERS.</span></h1>
- <p>
-  I create impactful visual experiences through graphic design,
-  branding, motion graphics and video editing.
-  Turning ideas into powerful visuals.
- </p>
- <div class="buttons">
-  <a class="btn primary" href="#work">Explore My Work ↗</a>
-  <a class="btn" href="#contact">Let's Connect</a>
- </div>
-</section>
+    <section class="expertise section-shell" id="expertise">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">02 / WHAT I DO</p><h2>Areas of <span>expertise.</span></h2></div>
+        <p class="section-note">A focused set of creative disciplines, brought together with one consistent visual standard.</p>
+      </div>
+      <div class="expertise-list">
+        <article class="expertise-row reveal">
+          <span class="row-number">01</span><div class="row-main"><h3>Graphic Design</h3><p>Visual identity · Typography · Digital design</p></div><span class="row-symbol">↗</span>
+        </article>
+        <article class="expertise-row reveal">
+          <span class="row-number">02</span><div class="row-main"><h3>Motion &amp; Animation</h3><p>Motion graphics · 2D / 3D animation · Transitions</p></div><span class="row-symbol">↗</span>
+        </article>
+        <article class="expertise-row reveal">
+          <span class="row-number">03</span><div class="row-main"><h3>Visual Effects</h3><p>Compositing · Screen design · Visual treatments</p></div><span class="row-symbol">↗</span>
+        </article>
+        <article class="expertise-row reveal">
+          <span class="row-number">04</span><div class="row-main"><h3>Video Editing</h3><p>Commercial edits · Storytelling · Finishing</p></div><span class="row-symbol">↗</span>
+        </article>
+        <article class="expertise-row reveal">
+          <span class="row-number">05</span><div class="row-main"><h3>3D &amp; Digital Craft</h3><p>3D scenes · Product visuals · Experimental forms</p></div><span class="row-symbol">↗</span>
+        </article>
+      </div>
+    </section>
 
-<section class="section" id="work">
- <h2 class="heading">Selected Work.</h2>
- <p class="sub">A collection of creative projects and visual experiments.</p>
+    <section class="approach section-shell" id="approach">
+      <div class="approach-top reveal"><p class="eyebrow">03 / THE APPROACH</p><span class="mono-note">LESS, BUT BETTER.</span></div>
+      <div class="approach-grid">
+        <h2 class="reveal">Good work is<br>never <span>accidental.</span></h2>
+        <div class="approach-copy reveal">
+          <p>Strong creative work comes from clear thinking, careful execution and knowing what to leave out.</p>
+          <div class="principles">
+            <div><span>01</span><p>Clarity before decoration</p></div>
+            <div><span>02</span><p>Craft in every detail</p></div>
+            <div><span>03</span><p>Purpose behind every motion</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="approach-line" aria-hidden="true"></div>
+    </section>
 
- <div class="filters">
-  <button class="filter active" data-filter="all">All Work</button>
-  <button class="filter" data-filter="typography">Typography</button>
-  <button class="filter" data-filter="social">Social Media</button>
-  <button class="filter" data-filter="poster">Poster</button>
-  <button class="filter" data-filter="branding">Branding</button>
-  <button class="filter" data-filter="product">Product</button>
-  <button class="filter" data-filter="motion">Motion Graphics</button>
-  <button class="filter" data-filter="video">Video Editing</button>
- </div>
+    <section class="about-strip section-shell reveal">
+      <p class="eyebrow">04 / THE CREATIVE</p>
+      <div class="about-content">
+        <h2>Sikandar<br>Chouhan<span>.</span></h2>
+        <div><p class="body-copy">A visual creative working across design and moving image. Interested in clean systems, expressive motion and work that communicates without shouting.</p><p class="mono-note tool-note">AFTER EFFECTS&nbsp; / &nbsp;DAVINCI RESOLVE&nbsp; / &nbsp;BLENDER</p></div>
+      </div>
+    </section>
 
- <div class="grid">
-  
+    <section class="contact-section section-shell" id="contact">
+      <p class="eyebrow reveal">05 / START A CONVERSATION</p>
+      <div class="contact-inner reveal">
+        <h2>Have something<br>good in <span>mind?</span></h2>
+        <p>For creative projects, collaborations and opportunities.</p>
+        <span class="contact-note">CONTACT DETAILS WILL BE ADDED AFTER FINAL REVIEW</span>
+      </div>
+    </section>
+  </main>
 
-<div class="project" data-category="social">
-  <img loading="lazy" decoding="async" src="./social-media-posts/social.png" alt="Social Media Post 1">
-  <div class="project-info">
-    <h3>Social Media Design 01</h3>
-    <p>Social Media · Graphic Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="social">
-  <img loading="lazy" decoding="async" src="./social-media-posts/social2.png" alt="Social Media Post 2">
-  <div class="project-info">
-    <h3>Social Media Design 02</h3>
-    <p>Social Media · Graphic Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="social">
-  <img loading="lazy" decoding="async" src="./social-media-posts/social3.jpeg" alt="Social Media Post 3">
-  <div class="project-info">
-    <h3>Social Media Design 03</h3>
-    <p>Social Media · Graphic Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="social">
-  <img loading="lazy" decoding="async" src="./social-media-posts/social4.jpeg" alt="Social Media Post 4">
-  <div class="project-info">
-    <h3>Social Media Design 04</h3>
-    <p>Social Media · Graphic Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="social">
-  <img loading="lazy" decoding="async" src="./social-media-posts/social5.png" alt="Social Media Post 5">
-  <div class="project-info">
-    <h3>Social Media Design 05</h3>
-    <p>Social Media · Graphic Design</p>
-  </div>
-</div>
-
-
-<!-- TYPOGRAPHY PROJECTS -->
-
-<div class="project" data-category="typography">
-  <img loading="lazy" decoding="async" src="./typography/typo1.png" alt="Typography Design 01">
-  <div class="project-info">
-    <h3>Typography Design 01</h3>
-    <p>Typography · Creative Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="typography">
-  <img loading="lazy" decoding="async" src="./typography/typo2.png" alt="Typography Design 02">
-  <div class="project-info">
-    <h3>Typography Design 02</h3>
-    <p>Typography · Creative Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="typography">
-  <img loading="lazy" decoding="async" src="./typography/typo3.png" alt="Typography Design 03">
-  <div class="project-info">
-    <h3>Typography Design 03</h3>
-    <p>Typography · Creative Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="typography">
-  <img loading="lazy" decoding="async" src="./typography/typo4.png" alt="Typography Design 04">
-  <div class="project-info">
-    <h3>Typography Design 04</h3>
-    <p>Typography · Creative Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="typography">
-  <img loading="lazy" decoding="async" src="./typography/typo5.png" alt="Typography Design 05">
-  <div class="project-info">
-    <h3>Typography Design 05</h3>
-    <p>Typography · Creative Design</p>
-  </div>
-</div>
-<div class="project" data-category="poster">
-  <img loading="lazy" decoding="async" src="./poster-design/poster1.png" alt="Poster Design 01">
-  <div class="project-info">
-    <h3>Poster Design 01</h3>
-    <p>Poster Design · Creative Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="poster">
-  <img loading="lazy" decoding="async" src="./poster-design/poster2.png" alt="Poster Design 02">
-  <div class="project-info">
-    <h3>Poster Design 02</h3>
-    <p>Poster Design · Creative Design</p>
-  </div>
-</div>
-
-<div class="project" data-category="poster">
-  <img loading="lazy" decoding="async" src="./poster-design/poster3.png" alt="Poster Design 03">
-  <div class="project-info">
-    <h3>Poster Design 03</h3>
-    <p>Poster Design · Creative Design</p>
-  </div>
-</div>
-
-  <div class="project" data-category="branding">
-<img loading="lazy" decoding="async" src="./branding/brand.png" alt="Brand Identity">
-  <div class="project-info">
-    <h3>Brand Identity</h3>
-    <p>Branding · Logo Design</p>
-  </div>
-</div>
- <div class="project" data-category="product">
-  <img loading="lazy" decoding="async" src="./product-design/product1.jpeg" alt="Product Design 01">
-  <div class="project-info">
-    <h3>Product Design 01</h3>
-    <p>Product Design · Advertising</p>
-  </div>
-</div>
-
-<div class="project" data-category="product">
-  <img loading="lazy" decoding="async" src="./product-design/product2.png" alt="Product Design 02">
-  <div class="project-info">
-    <h3>Product Design 02</h3>
-    <p>Product Design · Advertising</p>
-  </div>
-</div>
-
-<div class="project" data-category="product">
-  <img loading="lazy" decoding="async" src="./product-design/product3.png" alt="Product Design 03">
-  <div class="project-info">
-    <h3>Product Design 03</h3>
-    <p>Product Design · Advertising</p>
-  </div>
-</div>
-
-
-<!-- MOTION GRAPHICS 01 -->
-<div class="project" data-category="motion">
-  <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
-    <source src="./motion-graphics/motion1.mp4?v=4" type="video/mp4">
-  </video>
-  <div class="project-info">
-    <h3>Motion Graphics 01</h3>
-    <p>Motion Graphics · Animation</p>
-  </div>
-</div>
-
-<!-- MOTION GRAPHICS 02 -->
-<div class="project" data-category="motion">
-  <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; aspect-ratio:4/3; object-fit:contain; display:block; background:#151515;">
-    <source src="./motion-graphics/motion2.mp4?v=4" type="video/mp4">
-  </video>
-  <div class="project-info">
-    <h3>Motion Graphics 02</h3>
-    <p>Motion Graphics · Animation</p>
-  </div>
-</div>
-
-
- 
-<!-- VIDEO EDITING 01 -->
-<div class="project" data-category="video">
-  <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; height:auto; display:block;">
- <source src="./video-editing-fixed/edit1_web.mp4" type="video/mp4">
-  </video>
-  <div class="project-info">
-    <h3>Video Editing 01</h3>
-    <p>Video Editing · Cinematic Edit</p>
-  </div>
-</div>
-
-<!-- VIDEO EDITING 02 -->
-<div class="project" data-category="video">
- <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; height:auto; display:block;">
-<source src="./video-editing-fixed/edit2_web.mp4" type="video/mp4">
-  </video>
-  <div class="project-info">
-    <h3>Video Editing 02</h3>
-    <p>Video Editing · Creative Edit</p>
-  </div>
-</div>
-
-<!-- VIDEO EDITING 03 -->
-<div class="project" data-category="video">
-  <video controls playsinline loading="lazy" preload="none"
-    style="width:100%; height:auto; display:block;">
- <source src="./video-editing-fixed/edit3_web.mp4" type="video/mp4">
-  </video>
-  <div class="project-info">
-    <h3>Video Editing 03</h3>
-    <p>Video Editing · Professional Edit</p>
-  </div>
-</div>
-
-
-  <div class="project" data-category="social">
-   <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=80" alt="Creative campaign">
-   <div class="project-info"><h3>Creative Campaign</h3><p>Social Media · Campaign</p></div>
-  </div>
-
- </div>
-</section>
-
-<section class="section" id="about">
- <h2 class="heading">About Me.</h2>
- <p class="sub">A creative mind with a passion for visual storytelling.</p>
-
- <div class="about-grid">
-  <div>
-   <h2 style="font-size:32px;font-family:'Space Grotesk'">
-    Creativity is more than design.
-   </h2>
-  </div>
-  <div class="about-text">
-   <p>
-    I'm a graphic designer and video editor passionate about creating
-    bold, modern and meaningful visual experiences.
-    I work across digital design, branding, posters, social media
-    creatives and video editing.
-   </p>
-   <p style="margin-top:20px">
-    My goal is to transform simple ideas into memorable creative work
-    through thoughtful design and storytelling.
-   </p>
-   <div class="skills">
-    <span>Photoshop</span>
-    <span>After Effects</span>
-    <span>DaVinci Resolve</span>
-    <span>Graphic Design</span>
-    <span>Video Editing</span>
-    <span>Motion Design</span>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="services">
- <h2 class="heading">What I Do.</h2>
- <p class="sub">Creative services for brands, businesses and creators.</p>
-
- <div class="services">
-  <div class="service">
-   <div class="number">01</div>
-   <h3>Graphic Design</h3>
-   <p>Posters, typography, digital creatives and visual communication.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">02</div>
-   <h3>Brand Identity</h3>
-   <p>Logos, brand identity, creative direction and branding assets.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">03</div>
-   <h3>Video Editing</h3>
-   <p>Creative reels, cinematic edits, promotional and social videos.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">04</div>
-   <h3>Social Media</h3>
-   <p>Social media posts, campaigns and creative content.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">05</div>
-   <h3>Motion Graphics</h3>
-   <p>Animations, motion design and engaging visual storytelling.</p>
-  </div>
-
-  <div class="service">
-   <div class="number">06</div>
-   <h3>Product Design</h3>
-   <p>Product advertising, promotional visuals and creative presentation.</p>
-  </div>
- </div>
-</section>
-
-<section class="section" id="contact">
- <div class="contact">
-  <div class="tag">LET'S CREATE SOMETHING</div>
-  <h2>Have a project<br>in mind?</h2>
-  <p>Let's work together and bring your ideas to life.</p>
-  <div class="buttons" style="justify-content:center">
-   <a class="btn primary" href="mailto:Sikendarsikendarchouhan@gmail.com">Email Me ↗</a>
-   <a class="btn" href="https://wa.me/919468940061">WhatsApp ↗</a>
-  </div>
- </div>
-</section>
-
-<footer>
- <div>© 2026 SC Creative. All rights reserved.</div>
- <div>Designed with creativity.</div>
-</footer>
-
-</div>
-
-<script>
-const buttons=document.querySelectorAll('.filter');
-const projects=document.querySelectorAll('.project');
-
-buttons.forEach(button=>{
- button.addEventListener('click',()=>{
-  buttons.forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
-
-  const filter=button.dataset.filter;
-
-  projects.forEach(project=>{
-   if(filter==='all'||project.dataset.category===filter){
-    project.classList.remove('hide');
-   }else{
-    project.classList.add('hide');
-   }
-  });
- });
-});
-</script>
-
+  <footer class="site-footer section-shell">
+    <a class="footer-brand" href="#top">SC<span>.</span></a>
+    <p>© <span id="year"></span> SIKANDAR CHOUHAN</p>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
 </body>
 </html>
